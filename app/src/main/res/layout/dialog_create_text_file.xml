@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:text="CREATE TEXT FILE"
+        android:textColor="@color/jarvis_cyan"
+        android:textSize="18sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="sans-serif"
+        android:text="Create a new document saved locally to your device storage."
+        android:textColor="@color/jarvis_text_secondary"
+        android:textSize="12sp" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:boxStrokeColor="@color/jarvis_cyan"
+        app:hintTextColor="@color/jarvis_cyan">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_file_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="File Name (e.g. ideas.txt)"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/jarvis_text_primary"
+            android:textColorHint="@color/jarvis_text_secondary" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:boxStrokeColor="@color/jarvis_cyan"
+        app:hintTextColor="@color/jarvis_cyan">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_file_content"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:gravity="top|start"
+            android:hint="File Content / Text Notes"
+            android:inputType="textMultiLine"
+            android:textColor="@color/jarvis_text_primary"
+            android:textColorHint="@color/jarvis_text_secondary" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+</LinearLayout>

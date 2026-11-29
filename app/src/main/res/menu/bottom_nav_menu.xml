@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_console"
+        android:icon="@drawable/ic_jarvis"
+        android:title="JARVIS" />
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_dashboard"
+        android:title="Overview" />
+    <item
+        android:id="@+id/nav_tasks_notes"
+        android:icon="@drawable/ic_task"
+        android:title="Tasks" />
+    <item
+        android:id="@+id/nav_reminders"
+        android:icon="@drawable/ic_reminder"
+        android:title="Reminders" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="Settings" />
+</menu>

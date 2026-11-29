@@ -1,0 +1,41 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.JARVIS" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/cyan_primary</item>
+        <item name="colorPrimaryVariant">@color/cyan_variant</item>
+        <item name="colorOnPrimary">@color/jarvis_bg</item>
+        <item name="colorSecondary">@color/blue_primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:colorBackground">@color/jarvis_bg</item>
+        <item name="colorSurface">@color/jarvis_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/jarvis_bg</item>
+        <item name="android:navigationBarColor">@color/jarvis_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="bottomSheetDialogTheme">@style/JarvisBottomSheetDialogTheme</item>
+        <item name="materialCardViewStyle">@style/JarvisCardStyle</item>
+    </style>
+
+    <style name="Theme.JARVIS" parent="Base.Theme.JARVIS" />
+
+    <!-- Sleek Rounded Bottom Sheet Dialog -->
+    <style name="JarvisBottomSheetDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/JarvisBottomSheetStyle</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:navigationBarColor">@color/jarvis_bg_dark</item>
+    </style>
+
+    <style name="JarvisBottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <!-- Professional Slate Card Style -->
+    <style name="JarvisCardStyle" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/jarvis_card</item>
+        <item name="strokeColor">@color/jarvis_border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+</resources>

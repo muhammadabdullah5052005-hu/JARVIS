@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_bottom_sheet"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Drag Handle Indicator -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_status_badge"
+        android:backgroundTint="@color/jarvis_card_stroke" />
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:text="LOCAL FILE MANAGER"
+            android:textColor="@color/jarvis_cyan"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tv_files_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_status_badge"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/jarvis_cyan"
+            android:textSize="12sp"
+            tools:text="18 Files" />
+
+        <ImageButton
+            android:id="@+id/btn_create_file"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Create Text File"
+            android:src="@drawable/ic_add"
+            app:tint="@color/jarvis_cyan" />
+    </LinearLayout>
+
+    <!-- Storage Access Status Card (if broad access not granted) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_storage_permission"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:cardBackgroundColor="@color/jarvis_card_bg"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/jarvis_cyan_glow"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="Storage Access &amp; SAF Authorization"
+                android:textColor="@color/jarvis_cyan"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif"
+                android:text="Authorize individual folders with Storage Access Framework (SAF) or enable All Files Access in system settings."
+                android:textColor="@color/jarvis_text_secondary"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_authorize_saf"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/jarvis_cyan_glow"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="AUTHORIZE FOLDER"
+                    android:textColor="@color/jarvis_cyan"
+                    android:textSize="11sp"
+                    app:cornerRadius="8dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_manage_storage_settings"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="SETTINGS ACCESS"
+                    android:textColor="@color/jarvis_text_primary"
+                    android:textSize="11sp"
+                    app:cornerRadius="8dp"
+                    app:strokeColor="@color/jarvis_card_stroke" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Quick Location Filter Chips -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_locations"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_downloads"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Downloads"
+                android:textColor="@color/jarvis_text_primary"
+                app:chipBackgroundColor="@color/jarvis_chip_bg"
+                app:chipStrokeColor="@color/jarvis_cyan_glow" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_documents"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Documents"
+                android:textColor="@color/jarvis_text_primary"
+                app:chipBackgroundColor="@color/jarvis_chip_bg"
+                app:chipStrokeColor="@color/jarvis_cyan_glow" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_photos"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Photos"
+                android:textColor="@color/jarvis_text_primary"
+                app:chipBackgroundColor="@color/jarvis_chip_bg"
+                app:chipStrokeColor="@color/jarvis_cyan_glow" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_audio"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Audio"
+                android:textColor="@color/jarvis_text_primary"
+                app:chipBackgroundColor="@color/jarvis_chip_bg"
+                app:chipStrokeColor="@color/jarvis_cyan_glow" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <!-- Search Input -->
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:boxCornerRadiusBottomEnd="14dp"
+        app:boxCornerRadiusBottomStart="14dp"
+        app:boxCornerRadiusTopEnd="14dp"
+        app:boxCornerRadiusTopStart="14dp"
+        app:boxStrokeColor="@color/jarvis_cyan"
+        app:hintTextColor="@color/jarvis_cyan"
+        app:startIconDrawable="@drawable/ic_search"
+        app:startIconTint="@color/jarvis_cyan">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_file_search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Search files by name or extension..."
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/jarvis_text_primary"
+            android:textColorHint="@color/jarvis_text_secondary"
+            android:textSize="14sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Files List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_files"
+        android:layout_width="match_parent"
+        android:layout_height="350dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp"
+        tools:listitem="@layout/item_file" />
+
+</LinearLayout>
